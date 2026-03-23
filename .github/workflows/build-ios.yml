@@ -1,0 +1,71 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install JS dependencies
+        run: npm install
+
+      - name: Generate native iOS project
+        run: npx expo prebuild --platform ios --clean
+
+      - name: Install CocoaPods
+        run: |
+          cd ios
+          pod install
+
+      - name: Build iOS app (unsigned)
+        run: |
+          xcodebuild \
+            -workspace ios/ActivityTimer.xcworkspace \
+            -scheme ActivityTimer \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build 2>&1 | tee build.log | grep -E "(error:|warning:|Build succeeded|Build FAILED)" || true
+          # Check result
+          if grep -q "Build FAILED" build.log; then
+            echo "Build failed — see full log below:"
+            cat build.log
+            exit 1
+          fi
+
+      - name: Package into IPA
+        run: |
+          APP=$(find "$RUNNER_TEMP/DerivedData" \
+            -name "*.app" \
+            -not -path "*/PlugIns/*" \
+            -not -name "*Tests*" \
+            | head -1)
+          echo "Packaging: $APP"
+          mkdir -p "$RUNNER_TEMP/Payload"
+          cp -r "$APP" "$RUNNER_TEMP/Payload/"
+          cd "$RUNNER_TEMP"
+          zip -r ActivityTimer.ipa Payload/
+          echo "IPA size: $(du -sh ActivityTimer.ipa | cut -f1)"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ActivityTimer-iOS
+          path: ${{ runner.temp }}/ActivityTimer.ipa
+          retention-days: 30

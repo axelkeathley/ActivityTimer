@@ -15,12 +15,14 @@
         {
           "photosPermission": "Allow ActivityTimer to access your photos to add activity images."
         }
-      ],
-      "expo-font"
+      ]
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.activitytimer.app"
+      "bundleIdentifier": "com.activitytimer.app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {

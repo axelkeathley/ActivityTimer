@@ -8,7 +8,8 @@
       "Bash(node -e \"const p=require\\(''./node_modules/react-native-reanimated/package.json''\\); console.log\\(''version:'', p.version\\); console.log\\(''plugin export:'', JSON.stringify\\(p.exports && p.exports[''./plugin'']\\)\\)\")",
       "Bash(node -e \"const p=require\\(''./node_modules/@expo-google-fonts/baloo-2''\\); console.log\\(Object.keys\\(p\\).filter\\(k=>k.startsWith\\(''Baloo''\\)\\)\\)\")",
       "Bash(node -e \":*)",
-      "Bash(npx expo:*)"
+      "Bash(npx expo:*)",
+      "Bash(\"c:/Users/Engin/Desktop/ActivityTimer/.gitignore\":*)"
     ]
   }
 }

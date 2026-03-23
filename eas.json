@@ -1,0 +1,13 @@
+{
+  "cli": {
+    "version": ">= 12.0.0"
+  },
+  "build": {
+    "sideload": {
+      "ios": {
+        "buildConfiguration": "Release",
+        "simulator": false
+      }
+    }
+  }
+}
