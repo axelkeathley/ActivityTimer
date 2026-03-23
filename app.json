@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "ActivityTimer",
+    "slug": "activity-timer",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#FF8C42"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow ActivityTimer to access your photos to add activity images."
+        }
+      ],
+      "expo-font"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.activitytimer.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FF8C42"
+      },
+      "package": "com.activitytimer.app",
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "7f50ee7e-32a6-4c6e-846f-32681636bdbf"
+      }
+    }
+  }
+}
