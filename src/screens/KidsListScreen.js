@@ -90,7 +90,16 @@ export default function KidsListScreen({ navigation }) {
       <StatusBar barStyle="dark-content" backgroundColor="#FFF8F0" />
 
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>ActivityTimer</Text>
+        <View style={styles.headerTop}>
+          <Text style={styles.headerTitle}>ActivityTimer</Text>
+          <TouchableOpacity
+            style={styles.settingsBtn}
+            onPress={() => navigation.navigate('Settings')}
+            activeOpacity={0.7}
+          >
+            <Text style={styles.settingsIcon}>⚙️</Text>
+          </TouchableOpacity>
+        </View>
         <Text style={styles.headerSub}>Occupational Therapy Schedules</Text>
       </View>
 
@@ -181,11 +190,22 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#FFE0B2',
   },
+  headerTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
   headerTitle: {
     fontFamily: 'Baloo2_800ExtraBold',
     fontSize: 34,
     color: '#FF8C42',
     lineHeight: 42,
+  },
+  settingsBtn: {
+    padding: 6,
+  },
+  settingsIcon: {
+    fontSize: 28,
   },
   headerSub: {
     fontFamily: 'Baloo2_400Regular',

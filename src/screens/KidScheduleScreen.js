@@ -109,6 +109,21 @@ export default function KidScheduleScreen({ navigation, route }) {
           <Text style={styles.timerEditHint}>✏️</Text>
         </TouchableOpacity>
 
+        {/* Start session from this activity */}
+        <TouchableOpacity
+          style={styles.startFromBtn}
+          onPress={() =>
+            navigation.navigate('RunningTimer', {
+              kidId,
+              timers: kid.timers,
+              startIndex: index,
+            })
+          }
+          activeOpacity={0.8}
+        >
+          <Text style={styles.startFromBtnText}>▶</Text>
+        </TouchableOpacity>
+
         <TouchableOpacity
           style={styles.deleteBtn}
           onPress={() => deleteTimer(item.id)}
@@ -181,11 +196,12 @@ export default function KidScheduleScreen({ navigation, route }) {
               navigation.navigate('RunningTimer', {
                 kidId,
                 timers: kid.timers,
+                startIndex: 0,
               })
             }
             activeOpacity={0.85}
           >
-            <Text style={styles.startBtnText}>▶  Start Session</Text>
+            <Text style={styles.startBtnText}>▶  Start from Beginning</Text>
           </TouchableOpacity>
         )}
       </View>
@@ -316,6 +332,18 @@ const styles = StyleSheet.create({
   timerEditHint: {
     fontSize: 18,
     marginLeft: 6,
+  },
+  startFromBtn: {
+    paddingHorizontal: 12,
+    paddingVertical: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#FFF3E0',
+  },
+  startFromBtnText: {
+    fontSize: 18,
+    color: '#FF8C42',
+    fontFamily: 'Baloo2_700Bold',
   },
   deleteBtn: {
     paddingHorizontal: 14,

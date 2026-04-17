@@ -17,6 +17,7 @@ import KidScheduleScreen from './src/screens/KidScheduleScreen';
 import AddEditTimerScreen from './src/screens/AddEditTimerScreen';
 import RunningTimerScreen from './src/screens/RunningTimerScreen';
 import SessionCompleteScreen from './src/screens/SessionCompleteScreen';
+import SettingsScreen from './src/screens/SettingsScreen';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -53,6 +54,7 @@ export default function App() {
             <Stack.Screen name="AddEditTimer" component={AddEditTimerScreen} />
             <Stack.Screen name="RunningTimer" component={RunningTimerScreen} />
             <Stack.Screen name="SessionComplete" component={SessionCompleteScreen} />
+            <Stack.Screen name="Settings" component={SettingsScreen} />
           </Stack.Navigator>
         </NavigationContainer>
       </View>

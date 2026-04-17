@@ -1,6 +1,29 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const STORAGE_KEY = '@ActivityTimer_v1_Kids';
+const SETTINGS_KEY = '@ActivityTimer_v1_Settings';
+
+export const DEFAULT_SETTINGS = {
+  fadeInDuration: 30,   // seconds before timer end that photo starts fading in
+  pictureDuration: 3,   // seconds the "Up next" screen stays visible
+};
+
+export const loadSettings = async () => {
+  try {
+    const json = await AsyncStorage.getItem(SETTINGS_KEY);
+    return json ? { ...DEFAULT_SETTINGS, ...JSON.parse(json) } : { ...DEFAULT_SETTINGS };
+  } catch (e) {
+    return { ...DEFAULT_SETTINGS };
+  }
+};
+
+export const saveSettings = async (settings) => {
+  try {
+    await AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  } catch (e) {
+    console.error('saveSettings error', e);
+  }
+};
 
 export const generateId = () =>
   Math.random().toString(36).substr(2, 9) + Date.now().toString(36);
